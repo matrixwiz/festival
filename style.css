@@ -1,0 +1,363 @@
+/* Festival Greetings — Stylesheet
+   All theme colors come from CSS vars set by app.js from config.js
+   ─────────────────────────────────────────────────────────────── */
+
+/* ── CSS Custom Properties (defaults; JS overwrites via setProperty) */
+:root {
+  --c-primary:   #FF6B00;
+  --c-secondary: #FFD700;
+  --c-bg-from:   #1a0500;
+  --c-bg-to:     #3d1200;
+  --c-btn-text:  #fff;
+  --c-surface:   rgba(255,255,255,0.08);
+  --c-surface-solid: rgba(20,8,0,0.85);
+}
+
+/* ── Reset ─────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: 'Noto Sans', 'Hind', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: linear-gradient(160deg, var(--c-bg-from) 0%, var(--c-bg-to) 100%);
+  min-height: 100dvh;
+  color: #fff;
+}
+
+/* ── Ad Slots — pre-sized so layout never shifts when ads load ─── */
+.ad-slot {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.ad-top    { min-height: 60px; }
+.ad-bottom { min-height: 60px; padding: 8px 0; }
+
+/* ── Page wrapper ──────────────────────────────────────────────── */
+.page {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 0 16px 80px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* ── Hidden utility ────────────────────────────────────────────── */
+[hidden] { display: none !important; }
+
+/* ══════════════════════════════════════════════════════════════════
+   SENDER SCREEN
+════════════════════════════════════════════════════════════════════ */
+#sender-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 0;
+  padding-top: 32px;
+}
+
+.emoji-hero {
+  font-size: 72px;
+  line-height: 1;
+  margin-bottom: 12px;
+  animation: sway 3s ease-in-out infinite;
+  will-change: transform;
+  display: block;
+  text-align: center;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-6deg) scale(1); }
+  50%       { transform: rotate(6deg) scale(1.08); }
+}
+
+.main-greeting {
+  font-size: clamp(1.8rem, 7vw, 2.6rem);
+  font-weight: 800;
+  color: var(--c-secondary);
+  text-align: center;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  text-shadow: 0 0 30px rgba(255,215,0,0.4);
+}
+
+.tagline {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.65);
+  margin-top: 6px;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.input-card {
+  width: 100%;
+  background: var(--c-surface);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 24px 20px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.input-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.name-input {
+  width: 100%;
+  padding: 16px 18px;
+  font-size: 1.15rem;
+  font-family: inherit;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.07);
+  color: #fff;
+  outline: none;
+  transition: border-color 0.2s;
+  caret-color: var(--c-secondary);
+}
+
+.name-input::placeholder { color: rgba(255,255,255,0.3); }
+.name-input:focus { border-color: var(--c-primary); }
+
+.name-input.shake {
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%,60% { transform: translateX(-8px); }
+  40%,80% { transform: translateX(8px); }
+}
+
+.btn-create {
+  width: 100%;
+  margin-top: 14px;
+  padding: 18px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-family: inherit;
+  background: var(--c-primary);
+  color: var(--c-btn-text);
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: transform 0.15s, filter 0.15s, box-shadow 0.15s;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+}
+
+.btn-create:hover  { filter: brightness(1.08); transform: translateY(-2px); }
+.btn-create:active { transform: scale(0.97); }
+
+/* ══════════════════════════════════════════════════════════════════
+   RECEIVER SCREEN
+════════════════════════════════════════════════════════════════════ */
+#receiver-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+/* Fullscreen hero */
+.wish-hero {
+  position: relative;
+  width: 100%;
+  min-height: 52vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 20px 40px;
+  overflow: hidden;
+  border-radius: 0 0 32px 32px;
+  background: linear-gradient(145deg,
+    color-mix(in srgb, var(--c-primary) 60%, #000) 0%,
+    color-mix(in srgb, var(--c-secondary) 40%, #000) 100%
+  );
+  text-align: center;
+}
+
+/* Canvas for confetti */
+#confetti {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Floating emoji particles */
+#particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  animation: floatUp linear infinite;
+  will-change: transform;
+}
+
+@keyframes floatUp {
+  0%   { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(-110vh) rotate(720deg); }
+}
+
+.wish-emoji {
+  font-size: 80px;
+  line-height: 1;
+  display: block;
+  margin-bottom: 16px;
+  animation: bounce 2s ease-in-out infinite;
+  position: relative;
+  z-index: 2;
+  will-change: transform;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+.wish-message {
+  font-size: clamp(1.2rem, 5.5vw, 1.6rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.4;
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+  max-width: 340px;
+}
+
+/* Action buttons below hero */
+.actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 0 0;
+}
+
+/* WhatsApp — primary action */
+.btn-wa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 20px;
+  background: #25D366;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 16px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-family: inherit;
+  letter-spacing: 0.2px;
+  box-shadow: 0 6px 24px rgba(37,211,102,0.35);
+  transition: transform 0.15s, filter 0.15s;
+}
+.btn-wa:hover  { filter: brightness(1.06); transform: translateY(-2px); }
+.btn-wa:active { transform: scale(0.97); }
+
+.btn-wa svg { flex-shrink: 0; }
+
+/* "Create your own" — secondary */
+.btn-own {
+  display: block;
+  width: 100%;
+  padding: 18px;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  border: 2px solid rgba(255,255,255,0.25);
+  border-radius: 16px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: center;
+  letter-spacing: 0.2px;
+  transition: background 0.2s, transform 0.15s;
+  backdrop-filter: blur(6px);
+}
+.btn-own:hover  { background: rgba(255,255,255,0.18); transform: translateY(-1px); }
+.btn-own:active { transform: scale(0.97); }
+
+/* Other share row */
+.other-share {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.share-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: inherit;
+  text-decoration: none;
+  color: #fff;
+  transition: transform 0.15s, filter 0.15s;
+  cursor: pointer;
+  border: none;
+}
+.share-sm:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+.btn-fb { background: #1877F2; }
+.btn-tg { background: #229ED9; }
+.btn-tw { background: #000; }
+.btn-native { background: var(--c-primary); }
+
+/* ── Footer ────────────────────────────────────────────── */
+footer {
+  text-align: center;
+  padding: 16px 0 8px;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.35);
+}
+footer a { color: rgba(255,255,255,0.45); text-decoration: none; }
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 360px) {
+  .main-greeting { font-size: 1.6rem; }
+  .wish-message  { font-size: 1.1rem; }
+  .btn-wa        { font-size: 1.05rem; padding: 17px; }
+  .share-sm      { font-size: 0.76rem; padding: 9px 13px; }
+}
+
+@media (min-height: 750px) {
+  .wish-hero { min-height: 58vh; }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

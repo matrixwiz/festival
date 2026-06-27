@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FF6B00" />
+
+  <!-- ── SEO: These are overridden dynamically by app.js for receiver pages ── -->
+  <title>Happy Diwali Wishes | Send Diwali Greetings to Family &amp; Friends</title>
+  <meta name="description" content="Send beautiful personalised Diwali wishes to your loved ones. Create your own link and share instantly on WhatsApp." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://diwali-greet.vercel.app/" />
+
+  <!-- ── Open Graph ──────────────────────────────────────────────────────── -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://diwali-greet.vercel.app/" />
+  <meta property="og:title"       content="Happy Diwali Wishes | Send Personalised Diwali Greetings" />
+  <meta property="og:description" content="Create your personalised Diwali wish link and share with family and friends on WhatsApp!" />
+  <meta property="og:image"       content="https://diwali-greet.vercel.app/og.png" />
+  <meta property="og:locale"      content="en_IN" />
+
+  <!-- ── Twitter Card ────────────────────────────────────────────────────── -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Happy Diwali Wishes" />
+  <meta name="twitter:description" content="Create your personalised Diwali wish and share on WhatsApp!" />
+  <meta name="twitter:image"       content="https://diwali-greet.vercel.app/og.png" />
+
+  <!-- ── Fonts: Noto Sans covers Devanagari for Hindi names ──────────────── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&display=swap" />
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebSite","name":"Diwali Greetings","url":"https://diwali-greet.vercel.app/","description":"Send personalised Diwali greetings to family and friends"}
+  </script>
+</head>
+<body>
+
+  <!-- ══ Ad Slot — TOP (reserve 60px so no layout shift when ad loads) ══ -->
+  <div class="ad-slot ad-top" aria-hidden="true">
+    <!-- Paste AdSense <ins> tag here when ready -->
+  </div>
+
+  <div class="page">
+
+    <!-- ════════════════════════════════════════════════════════
+         SENDER SCREEN — shown when no ?sender= param in URL
+    ════════════════════════════════════════════════════════ -->
+    <section id="sender-view" hidden aria-label="Create your festival wish">
+
+      <span class="emoji-hero" id="festival-emoji" aria-hidden="true">🪔</span>
+      <h1 class="main-greeting" id="festival-greeting">Happy Diwali</h1>
+      <p  class="tagline"       id="festival-tagline">Festival of Lights</p>
+
+      <div class="input-card">
+        <label class="input-label" for="sender-name">Enter Your Name</label>
+        <input
+          type="text"
+          id="sender-name"
+          class="name-input"
+          placeholder="e.g. Priya"
+          maxlength="50"
+          autocomplete="given-name"
+          inputmode="text"
+          aria-describedby="name-hint"
+        />
+        <p id="name-hint" class="input-label" style="margin-top:10px;font-size:0.78rem;text-transform:none;letter-spacing:0;color:rgba(255,255,255,0.45)">
+          We will create a personal wish link for you to share on WhatsApp.
+        </p>
+        <button id="create-btn" class="btn-create" type="button">
+          🎉 Create My Wishes
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         RECEIVER SCREEN — shown when ?sender=Name is in URL
+    ════════════════════════════════════════════════════════ -->
+    <section id="receiver-view" hidden aria-label="Your festival greeting" aria-live="polite">
+
+      <!-- Hero with confetti canvas + floating particles -->
+      <div class="wish-hero">
+        <canvas id="confetti" aria-hidden="true"></canvas>
+        <div    id="particles" aria-hidden="true"></div>
+
+        <span id="recv-emoji" class="wish-emoji" aria-hidden="true">🪔</span>
+        <p    id="wish-message" class="wish-message">Loading your wishes…</p>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+
+        <!-- PRIMARY — WhatsApp share -->
+        <a id="wa-btn" class="btn-wa" href="#" target="_blank" rel="noopener noreferrer"
+           aria-label="Share on WhatsApp">
+          <!-- WhatsApp icon (inline SVG, 0 extra HTTP requests) -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Share on WhatsApp
+        </a>
+
+        <!-- SECONDARY — Create own wishes -->
+        <button id="create-own-btn" class="btn-own" type="button">
+          <span id="create-label">Create Your Own Diwali Wishes</span>
+        </button>
+
+        <!-- Other share options — smaller, less prominent -->
+        <div class="other-share" role="group" aria-label="More sharing options">
+          <a id="fb-btn" class="share-sm btn-fb" href="#" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Facebook
+          </a>
+          <a id="tg-btn" class="share-sm btn-tg" href="#" target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.01 9.471c-.147.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L6.28 14.4l-2.98-.924c-.646-.204-.66-.646.136-.954l11.618-4.478c.537-.196 1.006.13.508.204z"/></svg>
+            Telegram
+          </a>
+          <a id="tw-btn" class="share-sm btn-tw" href="#" target="_blank" rel="noopener noreferrer" aria-label="Share on X / Twitter">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.736-8.857L1.785 2.25h6.921l4.259 5.635zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            X
+          </a>
+          <button id="native-btn" class="share-sm btn-native" hidden type="button" aria-label="More share options">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            More
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+    <footer>
+      <a href="/sitemap.xml">Sitemap</a> ·
+      <a href="/robots.txt">Robots</a>
+    </footer>
+
+  </div><!-- /.page -->
+
+  <!-- ══ Ad Slot — BOTTOM ══ -->
+  <div class="ad-slot ad-bottom" aria-hidden="true">
+    <!-- Paste AdSense <ins> tag here when ready -->
+  </div>
+
+  <!-- Scripts: config first, then confetti, then app -->
+  <script src="js/config.js"></script>
+  <script src="js/confetti.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
